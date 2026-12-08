@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 10b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // Units 4-6 words (pool of 12, Round 1 picks 8 at random)
+      const WORDS = [
+        { id: "eye", label: "eye" },
+        { id: "nose", label: "nose" },
+        { id: "hand", label: "hand" },
+        { id: "foot", label: "foot" },
+        { id: "doctor", label: "a doctor" },
+        { id: "nurse", label: "a nurse" },
+        { id: "pilot", label: "a pilot" },
+        { id: "chef", label: "a chef" },
+        { id: "ball", label: "a ball" },
+        { id: "doll", label: "a doll" },
+        { id: "kite", label: "a kite" },
+        { id: "balloon", label: "a balloon" },
+      ];
+
+      // Units 4-6 review questions (pool of 12, Round 2 picks 6 at random)
+      const QUESTIONS = [
+        { text: "Who is she?" },
+        { text: "Who is he?" },
+        { text: "Who are they?" },
+        { text: "Is she a pilot?", img: "pilot.png" },
+        { text: "Is this a boy or a girl?", img: "boy.png" },
+        { text: "Whose doll is this?", img: "doll.png" },
+        { text: "Whose ball is this?", img: "ball.png" },
+        { text: "Whose kite is this?", img: "kite.png" },
+        { text: "Whose dinosaur is this?", img: "dinosaur.png" },
+        { text: "Is this your ball?", img: "ball.png" },
+        { text: "She's a nurse.", img: "nurse.png" },
+        { text: "They're chefs." },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review: Units 4-6",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+            count: 8,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

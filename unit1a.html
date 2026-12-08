@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 1a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 5 "Practice": 10 questions, the quiz asks 6 random ones
+      const QUESTIONS = [
+        { text: "What's your name?" },
+        { text: "How old are you?" },
+        { text: "How are you?" },
+        { text: "Where are you from?" },
+        { text: "Where do you live?" },
+        { text: "What school do you go to?" },
+        { text: "What do you like?" },
+        { text: "What don't you like?" },
+        { text: "How's the weather?" },
+        { text: "Do you like cats?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Make the questions",
+        steps: [
+          {
+            type: "sentence",
+            label: "Round 1",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

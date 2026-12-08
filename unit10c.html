@@ -1,1 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 10c Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // Units 7-9 words (pool of 12, Round 1 picks 8 at random)
+      const WORDS = [
+        { id: "fruit", label: "fruit" },
+        { id: "sport", label: "sport" },
+        { id: "animal", label: "animal" },
+        { id: "color", label: "color" },
+        { id: "swim", label: "swim" },
+        { id: "climb", label: "climb" },
+        { id: "ride", label: "ride" },
+        { id: "fly", label: "fly" },
+        { id: "table", label: "a table" },
+        { id: "sofa", label: "a sofa" },
+        { id: "bookcase", label: "a bookcase" },
+        { id: "TV", label: "a TV" },
+      ];
 
+      // Units 7-9 review questions (pool of 12, Round 2 picks 6 at random)
+      const QUESTIONS = [
+        { text: "What fruit do you like?", img: "fruit.png" },
+        { text: "What sport do you like?", img: "sport.png" },
+        { text: "What food do you like?", img: "food.png" },
+        { text: "What color do you like?", img: "color.png" },
+        { text: "Can you swim?", img: "swim.png" },
+        { text: "Can you ride a bike?", img: "ride.png" },
+        { text: "Can you drive a car?", img: "drive.png" },
+        { text: "Can you fly an airplane?", img: "fly.png" },
+        { text: "Where is the cat?", img: "cat.png" },
+        { text: "Where is the pencil?" },
+        { text: "Where is the TV?", img: "TV.png" },
+        { text: "Where is the computer?", img: "computer.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review: Units 7-9",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+            count: 8,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

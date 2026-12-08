@@ -84,8 +84,7 @@
         html,
         body {
           background-image:
-            url("images/bg_land3.png"), var(--palm),
-            linear-gradient(180deg, #ff8a2b 0%, #ffa94d 100%);
+            var(--palm), linear-gradient(180deg, #ff8a2b 0%, #ffa94d 100%);
           background-size:
             cover,
             160px 160px,
@@ -186,22 +185,14 @@
         object-fit: contain;
       }
 
-      /* grid: portrait 4 columns x 5 rows (20 buttons) */
+      /* grid: iPad landscape, 8 columns x 5 rows (40 slots) */
       .grid {
         flex: 1;
         display: grid;
         gap: clamp(6px, 1.5vw, 14px);
         min-height: 0;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(8, 1fr);
         grid-template-rows: repeat(5, 1fr);
-      }
-
-      /* landscape iPad: 5 columns x 4 rows */
-      @media (orientation: landscape) and (min-width: 927px) {
-        .grid {
-          grid-template-columns: repeat(5, 1fr);
-          grid-template-rows: repeat(4, 1fr);
-        }
       }
 
       /* beach plank buttons: wood-grain texture, gloss, sunny border,
@@ -333,7 +324,8 @@
         text-align: center;
         padding: 0 20px;
       }
-      @media (orientation: landscape) and (max-width: 926px) {
+      /* iPad held upright: ask for landscape */
+      @media (orientation: portrait) {
         .wrap {
           display: none;
         }
@@ -344,18 +336,14 @@
     </style>
   </head>
   <body>
-    <div class="rotate-msg">
-      <p>🔄 Please rotate your device to portrait mode!</p>
-    </div>
-
     <div class="cloud cloud1"></div>
     <div class="cloud cloud2"></div>
 
     <div class="wrap">
       <div class="header">
-        <img src="images/kevin1.png" class="title-icon" alt="" />
-        <h1>Adventure Island 3</h1>
         <img src="images/sami1.png" class="title-icon" alt="" />
+        <h1>Adventure Island 3</h1>
+        <img src="images/kevin1.png" class="title-icon" alt="" />
       </div>
 
       <div class="grid" id="grid"></div>
@@ -365,26 +353,45 @@
       // each button opens unit<label>.html  (e.g. "2" -> unit2.html)
       // need a split unit later? just use "1a", "1b" ... as the label
       const UNITS = [
-        "1",
-        "2",
-        "3",
+        "1a",
+        "1b",
+        "1c",
+        "1d",
+        "2a",
+        "2b",
+        "3a",
+        "3b",
         "4",
-        "5",
-        "6",
+        "5a",
+        "5b",
+        "6a",
+        "6b",
         "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
+        "8a",
+        "8b",
+        "9a",
+        "9b",
+        "10a",
+        "10b",
+        "10c",
+        "11a",
+        "11b",
+        "12a",
+        "12b",
         "13",
-        "14",
-        "15",
+        "14a",
+        "14b",
+        "15a",
+        "15b",
         "16",
-        "17",
-        "18",
+        "17a",
+        "17b",
+        "18a",
+        "18b",
         "19",
-        "20",
+        "20a",
+        "20b",
+        "20c",
       ];
 
       // one little beach icon per button (repeats if there are more buttons)

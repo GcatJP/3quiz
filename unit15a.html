@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 15a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 15a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 60 words (Round 1) and page 61 sentences (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "tshirt", label: "a T-shirt" },
+        { id: "dress", label: "a dress" },
+        { id: "sweater", label: "a sweater" },
+        { id: "skirt", label: "a skirt" },
+        { id: "helmet", label: "a helmet" },
+        { id: "jacket", label: "a jacket" },
+      ];
+
+      const QUESTIONS = [
+        { text: "I'm wearing a dress.", img: "dress.png" },
+        { text: "I'm wearing a sweater.", img: "sweater.png" },
+        { text: "I'm wearing a skirt.", img: "skirt.png" },
+        { text: "I'm wearing a helmet.", img: "helmet.png" },
+        { text: "I'm wearing a jacket.", img: "jacket.png" },
+        { text: "I'm not wearing a dress." },
+        { text: "I'm not wearing a helmet." },
+        { text: "I'm not wearing a jacket." },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I'm wearing shorts.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 3,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the sentence!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 11a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 11a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 46 words (first 8 of 12) (Round 1) and pages 47-49 sentences (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "eat", label: "eat" },
+        { id: "drink", label: "drink" },
+        { id: "read", label: "read" },
+        { id: "cook", label: "cook" },
+        { id: "play", label: "play" },
+        { id: "watch", label: "watch" },
+        { id: "draw", label: "draw" },
+        { id: "listento", label: "listen to" },
+      ];
+
+      const QUESTIONS = [
+        { text: "I eat sushi." },
+        { text: "I drink orange juice." },
+        { text: "I don't drink coffee." },
+        { text: "I don't go to the moon." },
+        { text: "I want strawberry cake." },
+        { text: "I don't want onion cake." },
+        { text: "I play basketball." },
+        { text: "I don't play baseball." },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I watch TV.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the sentence!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

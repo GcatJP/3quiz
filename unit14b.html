@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 14b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 14b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 56 words (Round 1, same as 14a)
+      const WORDS = [
+        { id: "wake", label: "wake up" },
+        { id: "get", label: "get dressed" },
+        { id: "start", label: "start school" },
+        { id: "lunch", label: "have lunch" },
+        { id: "finish", label: "finish school" },
+        { id: "come", label: "come home" },
+        { id: "take", label: "take a bath" },
+        { id: "go-to-bed", label: "go to bed" },
+      ];
+
+      // pages 57-59 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "What time do you eat breakfast?" },
+        { text: "What time do you have dinner?" },
+        { text: "Do you wake up at 7am?", img: "wake.png" },
+        { text: "Do you have lunch at 12 o'clock?", img: "lunch.png" },
+        { text: "Do you come home at 4pm?", img: "come.png" },
+        { text: "Do you take a bath at 9pm?", img: "take.png" },
+        { text: "Do you go to bed at 9pm?", img: "go-to-bed.png" },
+        { text: "Do you want to start school at 5am?", img: "start.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "What time do you wake up?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

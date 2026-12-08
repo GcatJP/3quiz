@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 5a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 5a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 22 words (Round 1) and pages 23-25 questions and answers (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "doctor", label: "a doctor" },
+        { id: "firefighter", label: "a firefighter" },
+        { id: "dentist", label: "a dentist" },
+        { id: "pilot", label: "a pilot" },
+        { id: "nurse", label: "a nurse" },
+        { id: "policeofficer", label: "a police officer" },
+        { id: "student", label: "a student" },
+        { id: "chef", label: "a chef" },
+      ];
+
+      const QUESTIONS = [
+        { text: "Who is she?" },
+        { text: "Who is he?" },
+        { text: "Who are they?" },
+        { text: "She's my mom." },
+        { text: "He's a doctor." },
+        { text: "She's a nurse." },
+        { text: "They're doctors." },
+        { text: "They're chefs." },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Who is she?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

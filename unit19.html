@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 19 Test | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 19 Test</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // pages 74-75 questions (Test: 8 random from these 20; answers are shuffled, the first one listed is correct)
+      const QUESTIONS = [
+        {
+          q: "Is he happy?",
+          img: "kevin2.png",
+          answers: [
+            "Yes, he is.",
+            "No, he isn't.",
+            "Yes, she is.",
+            "No, she isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is she happy?",
+          img: "sami2.png",
+          answers: [
+            "Yes, she is.",
+            "No, she isn't.",
+            "Yes, he is.",
+            "No, he isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is he a student?",
+          img: "kevin1.png",
+          answers: [
+            "Yes, he is.",
+            "No, he isn't.",
+            "Yes, she is.",
+            "No, she isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is she a teacher?",
+          img: "sami1.png",
+          answers: [
+            "No, she isn't.",
+            "Yes, she is.",
+            "No, he isn't.",
+            "Yes, he is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is he a nurse?",
+          img: "kevin1.png",
+          answers: [
+            "No, he isn't.",
+            "Yes, he is.",
+            "No, she isn't.",
+            "Yes, she is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is she a pilot?",
+          img: "sami1.png",
+          answers: [
+            "No, she isn't.",
+            "Yes, she is.",
+            "No, he isn't.",
+            "Yes, he is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is that a tree?",
+          img: "tree.png",
+          answers: [
+            "Yes, it is.",
+            "No, it isn't.",
+            "Yes, they are.",
+            "No, they aren't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is that a fish?",
+          img: "fish.png",
+          answers: [
+            "Yes, it is.",
+            "No, it isn't.",
+            "Yes, they are.",
+            "No, they aren't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is that a watch?",
+          img: "watch.png",
+          answers: [
+            "Yes, it is.",
+            "No, it isn't.",
+            "Yes, they are.",
+            "No, they aren't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is that a camera?",
+          img: "camera.png",
+          answers: [
+            "Yes, it is.",
+            "No, it isn't.",
+            "Yes, they are.",
+            "No, they aren't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is that a bench?",
+          img: "tree.png",
+          answers: [
+            "No, it isn't.",
+            "Yes, it is.",
+            "No, they aren't.",
+            "Yes, they are.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are they trees?",
+          img: "trees.png",
+          answers: [
+            "Yes, they are.",
+            "No, they aren't.",
+            "Yes, it is.",
+            "No, it isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are they clouds?",
+          img: "clouds.png",
+          answers: [
+            "Yes, they are.",
+            "No, they aren't.",
+            "Yes, it is.",
+            "No, it isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are they horses?",
+          img: "horses.png",
+          answers: [
+            "Yes, they are.",
+            "No, they aren't.",
+            "Yes, it is.",
+            "No, it isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are they markers?",
+          img: "trees.png",
+          answers: [
+            "No, they aren't.",
+            "Yes, they are.",
+            "No, it isn't.",
+            "Yes, it is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are they cameras?",
+          img: "clouds.png",
+          answers: [
+            "No, they aren't.",
+            "Yes, they are.",
+            "No, it isn't.",
+            "Yes, it is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you a student?",
+          answers: [
+            "Yes, I am.",
+            "No, I'm not.",
+            "Yes, he is.",
+            "No, he isn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you a teacher?",
+          answers: [
+            "No, I'm not.",
+            "Yes, I am.",
+            "No, he isn't.",
+            "Yes, he is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you a pilot?",
+          answers: [
+            "No, I'm not.",
+            "Yes, I am.",
+            "No, he isn't.",
+            "Yes, he is.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you a doctor?",
+          answers: [
+            "No, I'm not.",
+            "Yes, I am.",
+            "No, he isn't.",
+            "Yes, he is.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Are you happy?",
+        steps: [
+          {
+            type: "choose",
+            label: "Test",
+            en: "Listen to the question and tap the right answer!",
+            items: QUESTIONS,
+            count: 8,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

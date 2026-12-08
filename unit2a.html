@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 2a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 2a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 12 words (Round 1) and page 13 questions (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "marker", label: "a marker" },
+        { id: "phone", label: "a phone" },
+        { id: "dice", label: "a dice" },
+        { id: "watch", label: "a watch" },
+        { id: "gluestick", label: "a glue stick" },
+        { id: "umbrella", label: "an umbrella" },
+        { id: "camera", label: "a camera" },
+        { id: "glasses", label: "glasses" },
+      ];
+
+      const QUESTIONS = [
+        { text: "Do you have a marker?", img: "marker.png" },
+        { text: "Do you have a phone?", img: "phone.png" },
+        { text: "Do you have a watch?", img: "watch.png" },
+        { text: "Do you have glasses?", img: "glasses.png" },
+        { text: "Do you have a camera?", img: "camera.png" },
+        { text: "Do you have an umbrella?", img: "umbrella.png" },
+        { text: "Do you have a book?", img: "book.png" },
+        { text: "Do you have a pet?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Do you have...?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

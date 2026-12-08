@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 9b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 9b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 38 prepositions (Round 1)
+      const PLACES = [
+        { id: "on", label: "on" },
+        { id: "in", label: "in" },
+        { id: "under", label: "under" },
+        { id: "next-to", label: "next to" },
+      ];
+
+      // pages 37 and 39 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "Where is the cup?" },
+        { text: "Where is the TV?", img: "TV.png" },
+        { text: "Where is the table?", img: "table.png" },
+        { text: "Where is the book?", img: "book.png" },
+        { text: "Where is the rug?", img: "rug.png" },
+        { text: "Where is the cat?", img: "cat.png" },
+        { text: "Where is the pen?", img: "pen.png" },
+        { text: "Where is the computer?", img: "computer.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Where is it?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: PLACES,
+            faces: "image",
+            cols: 2,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

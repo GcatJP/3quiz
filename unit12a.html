@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 12a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 12a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 50 words (Round 1) and pages 51 and 53 questions (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "make", label: "make" },
+        { id: "clean", label: "clean" },
+        { id: "choose", label: "choose" },
+        { id: "write", label: "write" },
+        { id: "study", label: "study" },
+        { id: "wantto", label: "want to" },
+      ];
+
+      const QUESTIONS = [
+        { text: "Do you make paper airplanes?" },
+        { text: "Do you clean your room?" },
+        { text: "Do you clean the classroom?" },
+        { text: "Do you choose the cake?" },
+        { text: "Do you write English?" },
+        { text: "Do you study math?" },
+        { text: "Do you want to eat a lemon pizza?" },
+        { text: "Do you want to go to Africa?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Do you make blocks?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 3,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

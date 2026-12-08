@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 10a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // Units 1-3 words (pool of 12, Round 1 picks 8 at random)
+      const WORDS = [
+        { id: "desk", label: "a desk" },
+        { id: "apple", label: "an apple" },
+        { id: "tiger", label: "a tiger" },
+        { id: "monkey", label: "a monkey" },
+        { id: "phone", label: "a phone" },
+        { id: "watch", label: "a watch" },
+        { id: "camera", label: "a camera" },
+        { id: "umbrella", label: "an umbrella" },
+        { id: "flower", label: "a flower" },
+        { id: "horse", label: "a horse" },
+        { id: "duck", label: "a duck" },
+        { id: "mountain", label: "a mountain" },
+      ];
+
+      // Units 1-3 review questions (pool of 12, Round 2 picks 6 at random)
+      const QUESTIONS = [
+        { text: "What's this?", img: "desk.png" },
+        { text: "How many tigers?", img: "tiger.png" },
+        { text: "Is this an apple?", img: "apple.png" },
+        { text: "Do you like tomatoes?", img: "tomato.png" },
+        { text: "Do you have a phone?", img: "phone.png" },
+        { text: "Do you have a watch?", img: "watch.png" },
+        { text: "Do you have a camera?", img: "camera.png" },
+        { text: "Do you have an umbrella?", img: "umbrella.png" },
+        { text: "What are they?" },
+        { text: "They're horses.", img: "horses.png" },
+        { text: "They're trees.", img: "trees.png" },
+        { text: "What color do you like?", img: "color.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review: Units 1-3",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+            count: 8,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 15b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 15b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 62 words (Round 1)
+      const WORDS = [
+        { id: "gloves", label: "gloves" },
+        { id: "shorts", label: "shorts" },
+        { id: "socks", label: "socks" },
+        { id: "boots12", label: "boots" },
+        { id: "pants", label: "pants" },
+        { id: "shoes", label: "shoes" },
+      ];
+
+      // pages 61-63 sentences (Round 2: 6 random from 12; each has one extra wrong word)
+      const QUESTIONS = [
+        { text: "I'm wearing a dress.", img: "dress.png", extras: ["dresses"] },
+        {
+          text: "I'm wearing a sweater.",
+          img: "sweater.png",
+          extras: ["sweaters"],
+        },
+        { text: "I'm wearing a skirt.", img: "skirt.png", extras: ["skirts"] },
+        {
+          text: "I'm wearing a helmet.",
+          img: "helmet.png",
+          extras: ["helmets"],
+        },
+        {
+          text: "I'm wearing a jacket.",
+          img: "jacket.png",
+          extras: ["jackets"],
+        },
+        {
+          text: "I'm not wearing a skirt.",
+          img: "skirt.png",
+          extras: ["skirts"],
+        },
+        { text: "I'm wearing gloves.", img: "gloves.png", extras: ["glove"] },
+        { text: "I'm wearing shorts.", img: "shorts.png", extras: ["short"] },
+        { text: "I'm wearing socks.", img: "socks.png", extras: ["sock"] },
+        { text: "I'm wearing boots.", img: "boots12.png", extras: ["boot"] },
+        { text: "I'm wearing pants.", img: "pants.png", extras: ["pant"] },
+        { text: "I'm not wearing shoes.", img: "shoes.png", extras: ["shoe"] },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Clothes",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 3,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order. One word is extra!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

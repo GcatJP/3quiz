@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 1c Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 8 "Let's say" words (Round 1) and page 9 "Practice" (Round 2)
+      const WORDS = [
+        { id: "pen", label: "a pen" },
+        { id: "pencil-case", label: "a pencil case" },
+        { id: "car", label: "a car" },
+        { id: "bike", label: "a bike" },
+        { id: "mom", label: "mom" },
+        { id: "dad", label: "dad" },
+        { id: "big", label: "big" },
+        { id: "small", label: "small" },
+        { id: "eat", label: "eat" },
+        { id: "drink", label: "drink" },
+      ];
+
+      // 8 sentences from page 9 (img = the picture shown above the speaker)
+      const SENTENCES = [
+        { text: "What's that?", img: "bike.png" },
+        { text: "What's this?", img: "car.png" },
+        { text: "Do you drink milk?" },
+        { text: "This is my mom.", img: "mom.png" },
+        { text: "This is my dad.", img: "dad.png" },
+        { text: "It's big.", img: "big.png" },
+        { text: "I have a pen.", img: "pen.png" },
+        { text: "I don't have a car.", img: "car.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Words and sentences",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 5,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the sentence!",
+            caption: "Make the sentence!",
+            items: SENTENCES,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

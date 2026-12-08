@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 12b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 12b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 52 spelling words (Round 1)
+      const SPELLING = [
+        { word: "zoo" },
+        { word: "moon", img: "moon.png" },
+        { word: "boots", img: "boots12.png" },
+        { word: "spoon" },
+        { word: "choose", img: "choose.png" },
+        { word: "make", img: "make.png" },
+      ];
+
+      // page 53 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "Do you live in Japan?" },
+        { text: "Do you do yoga?" },
+        { text: "Do you play dodgeball?" },
+        { text: "Do you watch the news?" },
+        { text: "Do you drink tea?" },
+        { text: "Do you drink milk?" },
+        { text: "Do you cook soup?" },
+        { text: "Do you choose salad?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Spelling and questions",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1",
+            en: "Tap the letters to spell the word!",
+            caption: "Spell the word!",
+            items: SPELLING,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

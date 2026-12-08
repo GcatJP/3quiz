@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 6b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 6b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 28 spelling words (Round 1)
+      const SPELLING = [
+        { word: "ball", img: "ball.png" },
+        { word: "doll", img: "doll.png" },
+        { word: "bell" },
+        { word: "balloon", img: "balloon.png" },
+        { word: "game", img: "game.png" },
+        { word: "kite", img: "kite.png" },
+      ];
+
+      // pages 28-29 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "Is this your dinosaur?", img: "dinosaur.png" },
+        { text: "Is that your bat?", img: "bat.png" },
+        { text: "Is that your ball?", img: "ball.png" },
+        { text: "Whose ball is it?", img: "ball.png" },
+        { text: "Whose phone is this?", img: "phone.png" },
+        { text: "Whose watch is this?", img: "watch.png" },
+        { text: "Whose kite is this?", img: "kite.png" },
+        { text: "Is this your dad?", img: "dad.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Spelling and questions",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1",
+            en: "Tap the letters to spell the word!",
+            caption: "Spell the word!",
+            items: SPELLING,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

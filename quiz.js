@@ -7,6 +7,7 @@
      sentence       jumble the words of a sentence      items: [{ text, img? }]
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
+     drag           drag pieces to slots. pillText:true -> pieces are text (item.pill), e.g. capital/small letters
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
 const Quiz = (() => {
@@ -567,8 +568,10 @@ const Quiz = (() => {
 
     // bottom row: the pieces to drag, in random order
     shuffle(items).forEach((it) => {
-      const p = el("div", "wood dnd-pill" + (topIsImg ? " is-text" : " is-img"));
+      const textPill = topIsImg || st.pillText; // pillText: letters / words on the pieces
+      const p = el("div", "wood dnd-pill" + (textPill ? " is-text" : " is-img"));
       if (topIsImg) p.textContent = it.text;
+      else if (st.pillText) p.textContent = it.pill;
       else p.append(picture(it, "dnd-pimg"));
       p.dataset.id = it.id;
       p.addEventListener("pointerdown", (e) => begin(e, p, it));
@@ -1188,6 +1191,7 @@ const Quiz = (() => {
     bottom.replaceChildren(jumble(tokens, { finish: start }, typeName));
     setTimeout(() => say(qText), 300);
   }
+
   const RUN = {
     pick: runPick,
     sentence: (st, d) => runItems(st, d, false),

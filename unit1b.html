@@ -1,1 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 1b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 6 "Let's say" words (Round 1) and page 7 "Practice" questions (Round 2)
+      const WORDS = [
+        { id: "desk", label: "a desk" },
+        { id: "book", label: "a book" },
+        { id: "apple", label: "an apple" },
+        { id: "lemon", label: "a lemon" },
+        { id: "tiger", label: "a tiger" },
+        { id: "monkey", label: "a monkey" },
+        { id: "tomato", label: "a tomato" },
+        { id: "pumpkin", label: "a pumpkin" },
+        { id: "dog", label: "a dog" },
+        { id: "rabbit", label: "a rabbit" },
+      ];
 
+      // the 8 questions on page 7 (img = the picture next to the question)
+      const QUESTIONS = [
+        { text: "What's this?", img: "desk.png" },
+        { text: "How many tigers?", img: "tiger.png" },
+        { text: "Is this an apple?", img: "apple.png" },
+        { text: "Is this an apple?", img: "lemon.png" },
+        { text: "Do you like tomatoes?", img: "tomato.png" },
+        { text: "Do you like pumpkins?", img: "pumpkin.png" },
+        { text: "What pet do you like?" },
+        { text: "What fruit do you like?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Words and questions",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 5,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

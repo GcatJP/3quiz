@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 8b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 8b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 32 words (Round 1, same as 8a)
+      const WORDS = [
+        { id: "catch", label: "catch" },
+        { id: "fly", label: "fly" },
+        { id: "swim", label: "swim" },
+        { id: "count", label: "count" },
+        { id: "pick_up", label: "pick up" },
+        { id: "climb", label: "climb" },
+        { id: "ride", label: "ride" },
+        { id: "drive", label: "drive" },
+      ];
+
+      // pages 34-35 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "Can you pick up your teacher?" },
+        { text: "Can you count to 99?" },
+        { text: "Can you swim 50m?" },
+        { text: "Do you have a baseball?" },
+        { text: "Who is she?" },
+        { text: "Who is he?" },
+        { text: "Who are they?" },
+        { text: "What's this?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Words and questions",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

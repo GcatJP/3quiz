@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 14a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 14a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 56 words (Round 1) and page 57 questions (Round 2: 6 random from these 8)
+      const WORDS = [
+        { id: "wakeup", label: "wake up" },
+        { id: "getdressed", label: "get dressed" },
+        { id: "startschool", label: "start school" },
+        { id: "havelunch", label: "have lunch" },
+        { id: "finishschool", label: "finish school" },
+        { id: "comehome", label: "come home" },
+        { id: "takeabath", label: "take a bath" },
+        { id: "gotobed", label: "go to bed" },
+      ];
+
+      const QUESTIONS = [
+        { text: "What time do you wake up?", img: "wakeup.png" },
+        { text: "What time do you get dressed?", img: "getdressed.png" },
+        { text: "What time do you start school?", img: "startschool.png" },
+        { text: "What time do you have lunch?", img: "havelunch.png" },
+        { text: "What time do you finish school?", img: "finishschool.png" },
+        { text: "What time do you come home?", img: "comehome.png" },
+        { text: "What time do you take a bath?", img: "takeabath.png" },
+        { text: "What time do you go to bed?", img: "gotobed.png" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "What time do you wake up?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

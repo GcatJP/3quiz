@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 4 Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 4 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 20 words (Round 1: 6 random from these 7)
+      const FACE = [
+        { id: "hair", label: "hair" },
+        { id: "face", label: "face" },
+        { id: "eye", label: "eye" },
+        { id: "ear", label: "ear" },
+        { id: "nose", label: "nose" },
+        { id: "mouth", label: "mouth" },
+        { id: "head", label: "head" },
+      ];
+
+      // page 20 words (Round 2: 6 random from these 7)
+      const BODY = [
+        { id: "boy", label: "boy" },
+        { id: "girl", label: "sami2" },
+        { id: "body", label: "body" },
+        { id: "arm", label: "arm" },
+        { id: "hand", label: "hand" },
+        { id: "leg", label: "leg" },
+        { id: "foot", label: "foot" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "My body",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: FACE,
+            faces: "image",
+            cols: 3,
+            count: 6,
+          },
+          {
+            type: "pick",
+            label: "Round 2",
+            en: "Listen and tap the picture!",
+            items: BODY,
+            faces: "image",
+            cols: 3,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 2b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 2b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 14 spelling words (Round 1)
+      const SPELLING = [
+        { word: "phone", img: "phone.png" },
+        { word: "photo" },
+        { word: "dolphin" },
+        { word: "elephant" },
+        { word: "trophy" },
+      ];
+
+      // page 13 and 15 questions (Round 2: 6 random from these 8)
+      const QUESTIONS = [
+        { text: "Do you have a book?", img: "book.png" },
+        { text: "Do you have a photo?" },
+        { text: "Do you have a tiger?", img: "tiger.png" },
+        { text: "Do you have a bike?" },
+        { text: "Do you have an elephant?" },
+        { text: "Do you have a dolphin?" },
+        { text: "Do you have a trophy?" },
+        { text: "Do you have a pet?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Spelling and questions",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1",
+            en: "Tap the letters to spell the word!",
+            caption: "Spell the word!",
+            items: SPELLING,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order to make the question!",
+            caption: "Make the question!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

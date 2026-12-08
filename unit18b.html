@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 18b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 18b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // page 72 spelling words (Round 1)
+      const SPELLING = [
+        { word: "cone" },
+        { word: "home" },
+        { word: "note" },
+        { word: "rope" },
+        { word: "open", img: "open.png" },
+        { word: "close", img: "close.png" },
+      ];
+
+      // pages 73-81 questions (Round 2: 6 random from 12)
+      const QUESTIONS = [
+        { text: "Are you talking to your mom?" },
+        { text: "Are you drinking milk?" },
+        { text: "Are you drinking tea?" },
+        { text: "Are you playing tennis now?" },
+        { text: "Do you play tennis?" },
+        { text: "Do you study English?" },
+        { text: "Are you studying English?" },
+        { text: "Are you wearing shoes?", img: "shoes.png" },
+        { text: "Are you writing English?", img: "write.png" },
+        { text: "Are you singing?", img: "sing.png" },
+        { text: "Are you wearing boots?", img: "boots12.png" },
+        { text: "What are you doing?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Spelling and questions",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1",
+            en: "Tap the letters to spell the word!",
+            caption: "Spell the word!",
+            items: SPELLING,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
