@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <link rel="apple-touch-icon" href="/images/homeicon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Island Quiz 3" />
+    <meta name="theme-color" content="#ff9a3c" />
+
+    <title>Adventure Island 3 Quiz</title>
+    <style>
+      :root {
+        --ocean-deep: #0e6e6e;
+        --ocean: #1e97a0;
+        --ocean-light: #54c7c9;
+        --sun: #ffd23f;
+        --white: #fffdf8;
+        --orange-dark: #c45a1a;
+        --orange-btn: #d4631e;
+        --palm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff' fill-opacity='.10'%3E%3Cpath d='M20 40C40 0 80 10 70 50 50 70 25 60 20 40Z'/%3E%3Cpath d='M100 110C130 80 165 100 150 140 125 155 105 140 100 110Z'/%3E%3Ccircle cx='128' cy='28' r='5'/%3E%3Ccircle cx='36' cy='108' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        font-family: "Trebuchet MS", "Verdana", sans-serif;
+        background-color: #ffa94d;
+        background-image:
+          var(--palm),
+          radial-gradient(
+            circle at 88% 6%,
+            rgba(255, 244, 170, 0.95) 0,
+            rgba(255, 210, 63, 0.55) 7%,
+            transparent 24%
+          ),
+          linear-gradient(
+            180deg,
+            #ff8a2b 0%,
+            #ffa94d 42%,
+            #f6cf8b 78%,
+            #54c7c9 100%
+          );
+        background-size:
+          160px 160px,
+          auto,
+          auto;
+        background-position: center center;
+        background-repeat: repeat, no-repeat, no-repeat;
+      }
+
+      /* optional: use the same book-3 artwork as the Type Up menu.
+         delete these two blocks if you prefer the plain CSS sunset */
+      @media (orientation: portrait) {
+        html,
+        body {
+          background-image:
+            url("images/bg_port3.png"), var(--palm),
+            linear-gradient(180deg, #ff8a2b 0%, #ffa94d 100%);
+          background-size:
+            cover,
+            160px 160px,
+            auto;
+          background-repeat: no-repeat, repeat, no-repeat;
+        }
+      }
+      @media (orientation: landscape) {
+        html,
+        body {
+          background-image:
+            url("images/bg_land3.png"), var(--palm),
+            linear-gradient(180deg, #ff8a2b 0%, #ffa94d 100%);
+          background-size:
+            cover,
+            160px 160px,
+            auto;
+          background-repeat: no-repeat, repeat, no-repeat;
+        }
+      }
+
+      /* decorative clouds */
+      .cloud {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.82);
+        border-radius: 50px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+      }
+      .cloud1 {
+        top: 5%;
+        left: 5%;
+        width: 80px;
+        height: 26px;
+      }
+      .cloud1::before {
+        width: 40px;
+        height: 40px;
+        top: -18px;
+        left: 8px;
+      }
+      .cloud1::after {
+        width: 30px;
+        height: 30px;
+        top: -12px;
+        left: 42px;
+      }
+      .cloud2 {
+        top: 12%;
+        left: 55%;
+        width: 60px;
+        height: 20px;
+        opacity: 0.75;
+      }
+      .cloud2::before {
+        width: 30px;
+        height: 30px;
+        top: -14px;
+        left: 6px;
+      }
+      .cloud2::after {
+        width: 22px;
+        height: 22px;
+        top: -8px;
+        left: 32px;
+      }
+
+      /* layout */
+      .wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        padding: max(6px, env(safe-area-inset-top, 6px))
+          max(12px, env(safe-area-inset-right, 12px))
+          max(8px, env(safe-area-inset-bottom, 8px))
+          max(12px, env(safe-area-inset-left, 12px));
+      }
+
+      /* header: Kevin - title - Sami */
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(6px, 2vw, 18px);
+        flex-shrink: 0;
+        padding: 4px 0 10px;
+      }
+      h1 {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(25px, 5.5vw, 48px);
+        color: #fae207;
+        -webkit-text-stroke: 0.8px #f4930b;
+        text-shadow: 0 3px 0 rgba(168, 74, 18, 0.55);
+        white-space: nowrap;
+        text-align: center;
+      }
+      .title-icon {
+        height: clamp(44px, 10vw, 86px);
+        width: auto;
+        max-width: 22vw;
+        object-fit: contain;
+      }
+
+      /* grid: portrait 4 columns x 5 rows (20 buttons) */
+      .grid {
+        flex: 1;
+        display: grid;
+        gap: clamp(6px, 1.5vw, 14px);
+        min-height: 0;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+      }
+
+      /* landscape iPad: 5 columns x 4 rows */
+      @media (orientation: landscape) and (min-width: 927px) {
+        .grid {
+          grid-template-columns: repeat(5, 1fr);
+          grid-template-rows: repeat(4, 1fr);
+        }
+      }
+
+      /* beach plank buttons: wood-grain texture, gloss, sunny border,
+         four shades of orange / brown and a little beach icon each */
+      .unit-btn {
+        --c1: #ff9a55;
+        --c2: #d4631e;
+        --edge: #a84a12;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        background:
+          repeating-linear-gradient(
+            94deg,
+            rgba(0, 0, 0, 0.08) 0 3px,
+            rgba(255, 255, 255, 0.07) 3px 8px
+          ),
+          linear-gradient(180deg, var(--c1), var(--c2));
+        color: var(--white);
+        text-shadow: 0 2px 0 var(--edge);
+        border: 3px solid var(--sun);
+        border-radius: clamp(10px, 2vw, 18px);
+        box-shadow:
+          0 5px 0 var(--edge),
+          0 8px 10px rgba(120, 50, 0, 0.3),
+          inset 0 2px 0 rgba(255, 255, 255, 0.35);
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(20px, 4.6vw, 38px);
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+      /* shades of orange and brown, repeating in a diagonal pattern */
+      .unit-btn:nth-child(4n + 2) {
+        --c1: #f5a742;
+        --c2: #d98a1f;
+        --edge: #9c5f0e;
+      }
+      .unit-btn:nth-child(4n + 3) {
+        --c1: #c8854a;
+        --c2: #9a5a26;
+        --edge: #66380f;
+      }
+      .unit-btn:nth-child(4n) {
+        --c1: #ee7a35;
+        --c2: #c24f14;
+        --edge: #85340a;
+      }
+      /* glossy shine across the top half */
+      .unit-btn::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 48%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.32),
+          rgba(255, 255, 255, 0.04)
+        );
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      /* tiny "nail" dots, like a wooden sign */
+      .unit-btn::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.28);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        pointer-events: none;
+      }
+      .unit-btn .num {
+        position: relative;
+        z-index: 1;
+        -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.2);
+      }
+      .unit-btn .deco {
+        position: absolute;
+        right: 7%;
+        bottom: 5%;
+        font-size: clamp(14px, 3.2vw, 28px);
+        line-height: 1;
+        transform: rotate(-12deg);
+        filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+        pointer-events: none;
+      }
+      .unit-btn:nth-child(even) .deco {
+        transform: rotate(12deg);
+      }
+      .unit-btn:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 1px 0 var(--edge),
+          0 2px 4px rgba(120, 50, 0, 0.3),
+          inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      /* rotate message */
+      .rotate-msg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(to bottom, #ff8a2b, #ffa94d);
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+        z-index: 100;
+      }
+      .rotate-msg p {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(18px, 4vw, 28px);
+        color: var(--white);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        text-align: center;
+        padding: 0 20px;
+      }
+      @media (orientation: landscape) and (max-width: 926px) {
+        .wrap {
+          display: none;
+        }
+        .rotate-msg {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rotate-msg">
+      <p>🔄 Please rotate your device to portrait mode!</p>
+    </div>
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="wrap">
+      <div class="header">
+        <img src="images/kevin1.png" class="title-icon" alt="" />
+        <h1>Adventure Island 3</h1>
+        <img src="images/sami1.png" class="title-icon" alt="" />
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <script>
+      // each button opens unit<label>.html  (e.g. "2" -> unit2.html)
+      // need a split unit later? just use "1a", "1b" ... as the label
+      const UNITS = [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+      ];
+
+      // one little beach icon per button (repeats if there are more buttons)
+      const ICONS = [
+        "🐚",
+        "🌴",
+        "🦀",
+        "⭐",
+        "🥥",
+        "🐠",
+        "🌺",
+        "🍍",
+        "🐬",
+        "🏖️",
+      ];
+
+      const grid = document.getElementById("grid");
+      UNITS.forEach((u, i) => {
+        const a = document.createElement("a");
+        a.className = "unit-btn";
+        a.href = "unit" + u + ".html";
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = u;
+        const deco = document.createElement("span");
+        deco.className = "deco";
+        deco.textContent = ICONS[i % ICONS.length];
+        a.append(num, deco);
+        grid.appendChild(a);
+      });
+    </script>
+  </body>
+</html>
