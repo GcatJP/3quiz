@@ -8,6 +8,35 @@
     />
     <title>Unit 12a Quiz | Adventure Island 3</title>
     <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* compact sentence builder for long sentences (this page only) */
+      #app .heroes {
+        margin-bottom: 6px;
+      }
+      #app .hero {
+        height: clamp(70px, 17dvh, 140px);
+      }
+      #app .jumble {
+        gap: clamp(12px, 2.6dvh, 26px);
+      }
+      #app .slots,
+      #app .pool {
+        gap: 8px 10px;
+      }
+      #app .slot {
+        min-width: clamp(58px, 6.6vw, 88px);
+        height: clamp(54px, 9dvh, 76px);
+        font-size: clamp(1.3rem, 4.1dvh, 2.3rem);
+        border-width: 3px;
+        border-radius: 12px;
+      }
+      #app .tile {
+        height: clamp(54px, 9dvh, 76px);
+        font-size: clamp(1.3rem, 4.1dvh, 2.3rem);
+        padding: 0 clamp(14px, 2vw, 26px);
+        border-radius: 12px;
+      }
+    </style>
   </head>
   <body>
     <h1 class="page-title">Unit 12a Quiz</h1>

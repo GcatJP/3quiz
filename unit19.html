@@ -8,6 +8,38 @@
     />
     <title>Unit 19 Test | Adventure Island 3</title>
     <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* compact answer screen: smaller picture, caption and answer buttons (this page only) */
+      #app .heroes {
+        margin-bottom: 6px;
+      }
+      #app .hero {
+        height: clamp(70px, 17dvh, 140px);
+      }
+      #app .prompt {
+        padding: 10px 18px;
+        gap: 6px 16px;
+      }
+      #app .blob.big {
+        height: clamp(80px, 16dvh, 140px);
+      }
+      #app .prompt-cap {
+        font-size: clamp(1.1rem, 3dvh, 1.6rem);
+      }
+      #app .round-btn {
+        width: clamp(48px, 7dvh, 64px);
+        height: clamp(48px, 7dvh, 64px);
+        font-size: 1.5rem;
+      }
+      #app .pills {
+        gap: clamp(10px, 1.8vw, 20px);
+      }
+      #app .pill {
+        font-size: clamp(1.3rem, 4.2dvh, 2.4rem);
+        padding: clamp(12px, 2.4dvh, 22px) 12px;
+        border-radius: 18px;
+      }
+    </style>
   </head>
   <body>
     <h1 class="page-title">Unit 19 Test</h1>
