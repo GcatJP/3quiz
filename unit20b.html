@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 20b Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // Units 14-15 words (pool of 16, Round 1 picks 8 at random)
+      const WORDS = [
+        { id: "wake-up", label: "wake up" },
+        { id: "get-dressed", label: "get dressed" },
+        { id: "start-school", label: "start school" },
+        { id: "have-lunch", label: "have lunch" },
+        { id: "finish-school", label: "finish school" },
+        { id: "come-home", label: "come home" },
+        { id: "take-a-bath", label: "take a bath" },
+        { id: "go-to-bed", label: "go to bed" },
+        { id: "t-shirt", label: "a T-shirt" },
+        { id: "dress", label: "a dress" },
+        { id: "sweater", label: "a sweater" },
+        { id: "skirt", label: "a skirt" },
+        { id: "helmet", label: "a helmet" },
+        { id: "jacket", label: "a jacket" },
+        { id: "gloves", label: "gloves" },
+        { id: "boots", label: "boots" },
+      ];
+
+      // Page 79 review questions + 2 more (pool of 12, Round 2 picks 6 at random)
+      const QUESTIONS = [
+        { text: "Are you in the bedroom?" },
+        { text: "What food do you like?" },
+        { text: "Whose ball is it?", img: "ball.png" },
+        { text: "Can you ride a bike?", img: "bike.png" },
+        { text: "What are you doing?" },
+        { text: "Do you like music?" },
+        { text: "What time do you go to bed?" },
+        { text: "Do you live in Tokyo?" },
+        { text: "Are you wearing boots?", img: "boots.png" },
+        { text: "Is she sad?" },
+        { text: "What time do you wake up?" },
+        { text: "What time do you finish school?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review 2: Units 14-15",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+            count: 8,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

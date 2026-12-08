@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 20a Quiz | Adventure Island 3</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // Units 11-13 words (pool of 16, Round 1 picks 8 at random)
+      const WORDS = [
+        { id: "eat", label: "eat" },
+        { id: "drink", label: "drink" },
+        { id: "read", label: "read" },
+        { id: "cook", label: "cook" },
+        { id: "play", label: "play" },
+        { id: "watch", label: "watch" },
+        { id: "draw", label: "draw" },
+        { id: "listen-to", label: "listen to" },
+        { id: "make", label: "make" },
+        { id: "clean", label: "clean" },
+        { id: "write", label: "write" },
+        { id: "study", label: "study" },
+        { id: "kitchen", label: "kitchen" },
+        { id: "living-room", label: "living room" },
+        { id: "bedroom", label: "bedroom" },
+        { id: "bathroom", label: "bathroom" },
+      ];
+
+      // Page 77 review questions + 2 more (pool of 12, Round 2 picks 6 at random)
+      const QUESTIONS = [
+        { text: "Do you read comics?" },
+        { text: "Do you clean the classroom?" },
+        { text: "Do you make origami?" },
+        { text: "Are you writing English?" },
+        { text: "What time do you come home?" },
+        { text: "Are you wearing gloves?", img: "gloves.png" },
+        { text: "Do you like math?" },
+        { text: "Are you singing?" },
+        { text: "Where are you?" },
+        { text: "Is she hot?" },
+        { text: "Do you live in Japan?" },
+        { text: "Do you play dodgeball?" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review 2: Units 11-13",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS,
+            faces: "image",
+            cols: 4,
+            count: 8,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Put the words in order!",
+            caption: "Make the sentence!",
+            items: QUESTIONS,
+            count: 6,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
