@@ -21,7 +21,8 @@ const Quiz = (() => {
     },
     steps: [],
   };
-   let cfg, app, right, wrong, actx, userCfg;
+  let cfg, app, right, wrong, actx, userCfg;
+  let players = 1, curPlayer = 0, wrongBy = [], decks = new Map();
 
   /* ---------- tiny helpers ---------- */
   const el = (tag, cls, text) => {
@@ -48,6 +49,32 @@ const Quiz = (() => {
   };
   const tokenize = (t) => t.match(/[\w']+|[^\s\w']/g) || [];
   const imgOf = (o) => cfg.imgPath + (o.img || o.id + ".png");
+
+  /* ---------- players: how many questions, and fair dealing ---------- */
+  const perPlayer = () => (players === 1 ? 6 : players === 2 ? 4 : players === 3 ? 3 : 2);
+
+  // vocabulary rounds: 6 words for 1-2 players, the full set for 3+.
+  // (a unit with only one round uses the normal per-player question rules)
+  function amount(st, full, size) {
+    const vocab = (st.type === "pick" || st.type === "drag") && cfg.steps.length > 1;
+    if (!vocab) return perPlayer();
+    return Math.min(players <= 2 ? 6 : full, full, size);
+  }
+
+  // deals n items; a block is used up completely before any item repeats
+  function take(key, arr, n) {
+    if (!arr.length) return [];
+    const d = decks.get(key) || { deck: [] };
+    decks.set(key, d);
+    const out = [];
+    while (out.length < n) {
+      if (!d.deck.length) {
+        d.deck = shuffle(arr).sort((a, b) => (out.includes(a) ? 0 : 1) - (out.includes(b) ? 0 : 1));
+      }
+      out.push(d.deck.pop());
+    }
+    return out;
+  }
 
   const btn = (text, fn, cls) => {
     const b = el("button", cls || "wood", text);
@@ -155,6 +182,11 @@ const Quiz = (() => {
     app.replaceChildren();
     const s = el("div", "screen" + (cls ? " " + cls : ""));
     app.append(s);
+    if (curPlayer) {
+      const b = el("div", "player-banner", "Player " + curPlayer);
+      b.style.background = "hsl(" + (curPlayer - 1) * 47 + ",65%,42%)";
+      s.append(b);
+    }
     return s;
   }
   function hud(parent, label, total) {
@@ -189,7 +221,7 @@ const Quiz = (() => {
     tokens.forEach(() => slots.append(el("div", "slot")));
     let next = 0;
     let lock = false;
-       const order = shuffleDifferent(tokens);
+    const order = shuffleDifferent(tokens);
     (o.extras || []).forEach((x) =>
       order.splice(Math.floor(Math.random() * (order.length + 1)), 0, x)
     );
@@ -206,7 +238,7 @@ const Quiz = (() => {
           next++;
           right++;
           sfx.tap();
-                   if (next === tokens.length) {
+          if (next === tokens.length) {
             lock = true;
             pool.querySelectorAll(".tile:not(.used)").forEach((x) => x.classList.add("used"));
             sfx.good();
@@ -227,10 +259,48 @@ const Quiz = (() => {
   }
 
   /* ---------- screens ---------- */
+  function showPlayers(more) {
+    curPlayer = 0;
+    const s = screen();
+    const sign = el("div", "sign");
+    sign.append(el("div", "sign-title", "How many players?"));
+    s.append(heroesRow(sign).row);
+    const grid = el("div", "player-grid");
+    (more ? [6, 7, 8, 9, 10] : [1, 2, 3, 4, 5]).forEach((n) =>
+      grid.append(
+        btn(String(n), () => {
+          players = n;
+          wrongBy = Array(n).fill(0);
+          unlock();
+          showTitle();
+        }, "wood")
+      )
+    );
+    grid.append(
+      more
+        ? btn("Back", () => showPlayers(false), "wood more")
+        : btn("More", () => showPlayers(true), "wood more")
+    );
+    s.append(grid);
+  }
+
+  function nextPlayerPopup(n, go) {
+    const o = el("div", "turn-pop");
+    const box = el("div", "turn-box");
+    box.append(el("div", "turn-title", "Next Player!"), el("div", "turn-num", "Player " + n));
+    o.append(box);
+    document.body.append(o);
+    say("Next player!");
+    setTimeout(() => {
+      o.remove();
+      go();
+    }, 2000);
+  }
+
   function showTitle() {
     const s = screen();
     const sign = el("div", "sign");
-       sign.append(el("div", "sign-title", cfg.title), el("p", "sign-en", cfg.subtitle));
+    sign.append(el("div", "sign-title", cfg.title), el("p", "sign-en", cfg.subtitle));
     s.append(heroesRow(sign).row);
     const r = el("div", "btn-row");
     r.append(
@@ -245,7 +315,7 @@ const Quiz = (() => {
   function intro(st, go) {
     const s = screen();
     const sign = el("div", "sign");
-       sign.append(el("div", "sign-title", st.label || ""), el("p", "sign-en", st.en || ""));
+    sign.append(el("div", "sign-title", st.label || ""), el("p", "sign-en", st.en || ""));
     s.append(heroesRow(sign).row);
     const r = el("div", "btn-row");
     r.append(
@@ -260,13 +330,28 @@ const Quiz = (() => {
   function next(i) {
     if (i >= cfg.steps.length) return showResults();
     const st = cfg.steps[i];
-    intro(st, () => RUN[st.type](st, () => next(i + 1)));
+    intro(st, () => playRound(i, st, 0));
+  }
+
+  // every player takes all of their turns in one go, then the next player starts
+  function playRound(i, st, p) {
+    curPlayer = players > 1 ? p + 1 : 0;
+    const w0 = wrong;
+    RUN[st.type](st, () => {
+      wrongBy[p] += wrong - w0;
+      if (p + 1 < players) {
+        nextPlayerPopup(p + 2, () => playRound(i, st, p + 1));
+      } else {
+        curPlayer = 0;
+        next(i + 1);
+      }
+    });
   }
 
   /* Round: hear a color, tap the matching box (flip + tick) */
   function runPick(st, done) {
-      const all = st.items || st.colors;
-    const colors = st.count ? shuffle(all).slice(0, st.count) : all;
+    const all = st.items || st.colors;
+    const colors = take(st, all, Math.min(amount(st, st.count || all.length, all.length), all.length));
     const s = screen();
     const h = hud(s, st.label, colors.length);
     let cur = null;
@@ -355,9 +440,10 @@ const Quiz = (() => {
     );
     ask();
   }
+
   /* Round: sentence jumble (words) or spelling (letters) */
   function runItems(st, done, letters) {
-       const items = st.count ? shuffle(st.items).slice(0, st.count) : st.items;
+    const items = take(st, st.items, amount(st));
     const s = screen();
     const h = hud(s, st.label, items.length);
     const { row, mid } = heroesRow();
@@ -376,7 +462,7 @@ const Quiz = (() => {
       if (st.caption) card.append(el("div", "prompt-cap", st.caption));
       mid.replaceChildren(card);
       bottom.replaceChildren(
-               jumble(tokens, { letters, finish: text, extras: it.extras }, () => {
+        jumble(tokens, { letters, finish: text, extras: it.extras }, () => {
           i++;
           show();
         })
@@ -388,11 +474,11 @@ const Quiz = (() => {
 
   /* Round: build the question, then pick the right answer sentence */
   function runColorSentence(st, done) {
-        const pool = st.items || st.colors;
-    const qs = shuffle(pool).slice(0, st.count || 6);
+    const pool = st.items || st.colors;
+    const qs = take(st, pool, amount(st));
     const qText = st.question || "What color is this?";
     const tokens = tokenize(qText);
-        const ans = (o) => (st.answer || "It's {label}.").replace("{label}", o.label);
+    const ans = (o) => (st.answer || "It's {label}.").replace("{label}", o.label);
     const s = screen();
     const h = hud(s, st.label, qs.length);
     const { row, mid } = heroesRow();
@@ -408,11 +494,11 @@ const Quiz = (() => {
       card.append(wrap, speaker(qText), el("div", "prompt-cap", qText));
       mid.replaceChildren(card);
 
-           const others = pool.filter((x) => x.id !== c.id);
+      const others = pool.filter((x) => x.id !== c.id);
       const other = others[Math.floor(Math.random() * others.length)];
       const pills = el("div", "pills");
       shuffle([c, other]).forEach((o) => {
-                const b = btn(ans(o), () => {
+        const b = btn(ans(o), () => {
           if (locked || b.classList.contains("gray")) return;
           if (o.id === c.id) {
             locked = true;
@@ -421,7 +507,7 @@ const Quiz = (() => {
             wrap.append(tick());
             sfx.good();
             cheer();
-                       say(ans(c));
+            say(ans(c));
             setTimeout(() => {
               i++;
               ask();
@@ -451,16 +537,12 @@ const Quiz = (() => {
     };
     ask();
   }
+
   /* ---------- drag and drop rounds ---------- */
-  // draws items that no earlier round of the same "pool" has used
+  // both drag rounds of a "pool" share one deck, so items rotate across them
   function draw(st) {
-    cfg._taken = cfg._taken || {};
-    const key = st.pool || "default";
-    const taken = (cfg._taken[key] = cfg._taken[key] || {});
-    const fresh = shuffle(st.items.filter((x) => !taken[x.id]));
-    const chosen = fresh.slice(0, st.perRound || 8);
-    chosen.forEach((x) => (taken[x.id] = true));
-    return chosen;
+    const n = Math.min(amount(st, st.perRound || 8, st.items.length), st.items.length);
+    return take("drag:" + (st.pool || "default"), st.items, n);
   }
 
   function runDrag(st, done) {
@@ -579,9 +661,10 @@ const Quiz = (() => {
     });
     s.append(board, tray);
   }
-    /* Round: answer a question by tapping a pill (any answer is correct) */
+
+  /* Round: answer a question by tapping a pill (any answer is correct) */
   function runAnswer(st, done) {
-       const qs = st.count ? shuffle(st.items).slice(0, st.count) : st.items;
+    const qs = take(st, st.items, amount(st));
     const s = screen();
     const h = hud(s, st.label, qs.length);
     const { row, mid } = heroesRow();
@@ -602,7 +685,7 @@ const Quiz = (() => {
       mid.replaceChildren(card);
 
       const pills = el("div", "pills");
-            if (q.answers.length === 1) {
+      if (q.answers.length === 1) {
         pills.style.gridTemplateColumns = "1fr";
         pills.style.maxWidth = "460px";
       }
@@ -628,11 +711,12 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: look at the picture, answer "Yes, it is." / "No, it isn't." */
+
+  /* Round: look at the picture, answer "Yes, it is." / "No, it isn't." */
   function runYesNo(st, done) {
     const pool = st.items;
     const both = st.answers !== "yes";
-    const targets = shuffle(pool).slice(0, st.count || 6);
+    const targets = take(st, pool, amount(st));
     const flags = shuffle(targets.map((_, k) => (both ? k % 2 === 0 : true)));
     const qs = targets.map((t, k) => {
       if (flags[k]) return { t, shown: t, yes: true };
@@ -694,9 +778,10 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: see a group of animals, choose the right "How many?" answer */
+
+  /* Round: see a group of animals, choose the right "How many?" answer */
   function runHowMany(st, done) {
-    const qs = shuffle(st.items).slice(0, st.count || 6);
+    const qs = take(st, st.items, amount(st));
     const template = st.question || "How many {w}?";
     const s = screen();
     const h = hud(s, st.label, qs.length);
@@ -749,9 +834,10 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: look at the picture, choose the right answer (correct: index, or "any") */
+
+  /* Round: look at the picture, choose the right answer (correct: index, or "any") */
   function runChoose(st, done) {
-    const qs = shuffle(st.items).slice(0, st.count || 6);
+    const qs = take(st, st.items, amount(st));
     const s = screen();
     const h = hud(s, st.label, qs.length);
     const { row, mid } = heroesRow();
@@ -801,7 +887,8 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: hear a letter name, tap it from 3 choices; the letters build a word */
+
+  /* Round: hear a letter name, tap it from 3 choices; the letters build a word */
   const LETTER_NAMES = {
     a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "jee", h: "aitch",
     i: "eye", j: "jay", k: "kay", l: "el", m: "em", n: "en", o: "oh", p: "pee",
@@ -811,7 +898,7 @@ const Quiz = (() => {
   const ALPHA = Object.keys(LETTER_NAMES);
 
   function runLetterWord(st, done) {
-    const words = shuffle(st.items).slice(0, st.count || 1);
+    const words = take(st, st.items, amount(st));
     const total = words.reduce((n, w) => n + w.word.length, 0);
     const s = screen();
     const h = hud(s, st.label, total);
@@ -891,10 +978,11 @@ const Quiz = (() => {
     };
     showWord();
   }
-    /* Round: hear a number, tap it from 4 cards */
+
+  /* Round: hear a number, tap it from 4 cards */
   function runNumber(st, done) {
     const pool = st.numbers;
-    const qs = shuffle(pool).slice(0, st.count || 8);
+    const qs = take(st, pool, amount(st));
     const s = screen();
     const h = hud(s, st.label, qs.length);
     const { row, mid } = heroesRow();
@@ -946,7 +1034,8 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: drag words (days, months) into numbered slots in order */
+
+  /* Round: drag words (days, months) into numbered slots in order */
   function runOrder(st, done) {
     const set = st.sets ? st.sets[Math.floor(Math.random() * st.sets.length)] : st;
     const start = set.start || 1;
@@ -1048,9 +1137,10 @@ const Quiz = (() => {
     });
     s.append(board, tray);
   }
-    /* Round: a mix of sentence-building, answer buttons and number cards */
+
+  /* Round: a mix of sentence-building, answer buttons and number cards */
   function runMixed(st, done) {
-    const qs = shuffle(st.items).slice(0, st.count || 6);
+    const qs = take(st, st.items, amount(st));
     const s = screen();
     const h = hud(s, st.label, qs.length);
     const { row, mid } = heroesRow();
@@ -1133,7 +1223,8 @@ const Quiz = (() => {
     };
     ask();
   }
-    /* Round: answer "What's your name?" - build "My name is", then type a name */
+
+  /* Round: answer "What's your name?" - build "My name is", then type a name */
   function runName(st, done) {
     const qText = st.question || "What's your name?";
     const start = st.sentence || "My name is";
@@ -1196,18 +1287,18 @@ const Quiz = (() => {
     pick: runPick,
     sentence: (st, d) => runItems(st, d, false),
     spell: (st, d) => runItems(st, d, true),
-           colorSentence: runColorSentence,
+    colorSentence: runColorSentence,
     itemSentence: runColorSentence,
     drag: runDrag,
-        answer: runAnswer,
-            yesno: runYesNo,
-                howmany: runHowMany,
-                    choose: runChoose,
-                        letterWord: runLetterWord,
-                            number: runNumber,
-                                order: runOrder,
-                                    mixed: runMixed,
-                                        name: runName,
+    answer: runAnswer,
+    yesno: runYesNo,
+    howmany: runHowMany,
+    choose: runChoose,
+    letterWord: runLetterWord,
+    number: runNumber,
+    order: runOrder,
+    mixed: runMixed,
+    name: runName,
   };
 
   /* ---------- congratulations ---------- */
@@ -1252,11 +1343,19 @@ const Quiz = (() => {
     for (let i = 0; i < 3; i++) stars.append(el("span", i < n ? "" : "off", "⭐"));
     s.append(stars);
 
-       const msg = pct >= 90 ? "Amazing!" : pct >= 70 ? "Great job!" : "Good try!";
+    if (players > 1) {
+      const ps = el("div", "player-stars");
+      wrongBy.forEach((w, k) => {
+        if (!w) ps.append(el("span", "pstar", "⭐ Player " + (k + 1) + " ⭐"));
+      });
+      if (ps.children.length) s.append(ps);
+    }
+
+    const msg = pct >= 90 ? "Amazing!" : pct >= 70 ? "Great job!" : "Good try!";
     s.append(el("p", "result-msg", msg));
 
     const r = el("div", "btn-row");
-          r.append(btn("Play again", () => start(userCfg), "wood"));
+    r.append(btn("Play again", () => start(userCfg), "wood"));
     s.append(r);
 
     let c = 0;
@@ -1284,8 +1383,12 @@ const Quiz = (() => {
     app = document.getElementById("app");
     right = 0;
     wrong = 0;
+    players = 1;
+    curPlayer = 0;
+    wrongBy = [];
+    decks = new Map();
     if ("speechSynthesis" in window) speechSynthesis.getVoices();
-    showTitle();
+    showPlayers(false);
   }
 
   return { start };
