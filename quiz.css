@@ -1104,3 +1104,85 @@ h1.page-title {
   .dnd-board { gap: 8px 6px; }
   .dnd-tray { gap: 8px; padding-top: 8px; }
 }
+/* ============================================================
+   player select, player banner, next-player popup
+   ============================================================ */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 3vw, 32px);
+  width: 100%;
+  max-width: 900px;
+  margin: clamp(18px, 4dvh, 40px) auto 0;
+}
+.player-grid .wood {
+  font-size: clamp(2rem, 7dvh, 3.8rem);
+  padding: clamp(14px, 3dvh, 28px) 10px;
+  border-radius: 22px;
+}
+.player-grid .wood.more {
+  filter: brightness(0.92);
+}
+
+/* "Player 2" label at the top of each screen */
+.player-banner {
+  align-self: center;
+  flex: 0 0 auto;
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3dvh, 1.7rem);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  padding: 4px 26px;
+  margin-bottom: 8px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* "Next Player!" popup */
+.turn-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+.turn-box {
+  text-align: center;
+  background: #fff;
+  border: 6px solid var(--frame);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--frame-shadow);
+  padding: clamp(24px, 5dvh, 50px) clamp(40px, 8vw, 100px);
+  animation: pop 0.35s ease;
+}
+.turn-title {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(2rem, 7dvh, 4rem);
+  color: var(--btn);
+}
+.turn-num {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(3rem, 12dvh, 7rem);
+  color: var(--frame);
+}
+
+/* result screen: players with no mistakes */
+.player-stars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 4px 0 8px;
+}
+.pstar {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3dvh, 1.8rem);
+  color: var(--btn);
+}
