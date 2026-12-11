@@ -1097,3 +1097,10 @@ h1.page-title {
   text-align: center;
   animation: pop 0.4s ease;
 }
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 700px) {
+  .dnd .hero { height: 40px; }
+  .dnd-q { height: clamp(56px, 10dvh, 80px); }
+  .dnd { --pill: clamp(48px, 14vw, 64px); }
+  .dnd-board { gap: 8px 6px; }
+  .dnd-tray { gap: 8px; padding-top: 8px; }
+}
